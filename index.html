@@ -63,6 +63,7 @@
           x.classList.add("light");
         }
         mode = "light";
+        try { localStorage.setItem("theme", "light"); } catch (e) {}
       }
 
       function dark() {
@@ -74,6 +75,7 @@
           x.classList.add("dark");
         }
         mode = "dark";
+        try { localStorage.setItem("theme", "dark"); } catch (e) {}
       }
 
       const HEADER = "https://www.speedrun.com/api/v1/";
@@ -593,6 +595,9 @@
       }
       
       window.onload = (event) => {
+        try {
+          if (localStorage.getItem("theme") === "dark") dark();
+        } catch (e) {}
         if(window.location.hash.length > 0){
           document.getElementById("abbreviation").value = window.location.hash.substring(1);
           get_queue();
